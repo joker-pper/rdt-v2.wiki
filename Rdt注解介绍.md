@@ -1,8 +1,9 @@
+```javascript
 @RdtId ---- 标识为id字段
 
 @RdtBaseEntity ---- 标识为持久化类
 
-@RdtBaseField
+@RdtBaseField ---- 标识持久化列的别名和列名
 属性:
     property(string) 属性字段别名
     columnName(string) 列名
@@ -19,11 +20,11 @@
     target(class) 对应持久化类
     index(int) 索引,默认值为0,当前类中可存在基于target class的多组情形
 
-@RdtFieldConditions @RdtFields 支持多个
+@RdtFieldConditions(value(RdtFieldCondition[])) ---- 用于指定多个@RdtFieldCondition
+@RdtFields(value(RdtField[])) ---- 用于指定多个@RdtField
 
 @RdtRely ---- 用于根据字段类型值指定所对应的持久化类
 属性:
-   
    value(KeyTarget[]);  必须指定,其他注解依赖于class顺序作为相对应持久化类的字段值 
                         e.g {@KeyTarget(value = {"用户"}, target = User.class), 
                             @KeyTarget(value = "文章", target = Article.class)}
@@ -38,6 +39,8 @@
      target(class) 对应的持久化类
      value(string[]) 处于该持久化类的类型值
      
+@RdtRelys(value(RdtRely[])) ---- 用于指定多个@RdtRely
+
 @RdtFieldRely  ---- （依赖于属性的类型值）当前类属性字段对应持久化类的属性字段注解(用于匹配对应值后的更新/填充)
 属性:
     property(string) //依赖当前类的哪个字段别名,这个字段有相应值所对应的target类
@@ -50,8 +53,8 @@
 @RdtFieldConditionRely   --- 作为条件的注解,依赖于属性的类型值
 属性: 同上
 
-@RdtRelys 用于指定多个
+@RdtMany  --- 关系注解,多(集合、数组)对象(填充/文档型子数据更新时) 
 
-@RdtMany  --- 关系注解(填充/文档型子数据更新时) 
+@RdtOne   --- 关系注解，单对象(填充/文档型子数据更新时) 
 
-@RdtOne   --- 关系注解(填充/文档型子数据更新时) 
+```
